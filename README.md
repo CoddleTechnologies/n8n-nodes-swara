@@ -68,7 +68,7 @@ n8n's connection test lists your phone numbers, so it shows an error for a key t
 
 ## Compatibility
 
-Tested with n8n 2.50.21.
+Tested with n8n 3.7.6 and 2.50.21.
 
 ## Resources
 
