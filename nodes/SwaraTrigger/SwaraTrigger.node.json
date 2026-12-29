@@ -5,7 +5,7 @@
 	"categories": ["Communication", "Sales"],
 	"resources": {
 		"credentialDocumentation": [
-			{ "url": "https://github.com/swara-ai/n8n-nodes-swara?tab=readme-ov-file#credentials" }
+			{ "url": "https://github.com/CoddleTechnologies/n8n-nodes-swara?tab=readme-ov-file#credentials" }
 		],
 		"primaryDocumentation": [{ "url": "https://voice.swara-ai.com/docs/api" }]
 	}

@@ -13,7 +13,7 @@ export class SwaraApi implements ICredentialType {
 
 	icon: Icon = { light: 'file:../icons/swara.svg', dark: 'file:../icons/swara.dark.svg' };
 
-	documentationUrl = 'https://github.com/swara-ai/n8n-nodes-swara?tab=readme-ov-file#credentials';
+	documentationUrl = 'https://github.com/CoddleTechnologies/n8n-nodes-swara?tab=readme-ov-file#credentials';
 
 	properties: INodeProperties[] = [
 		{
