@@ -15,30 +15,31 @@ In n8n, open **Settings → Community nodes → Install** and enter `@swara-ai/n
 1. In your Swara dashboard, open **API keys** and create a key. Leave everything under **Can use** ticked to use every action.
 2. In n8n, create a **Swara API** credential and paste the key. Leave **Base URL** as it is.
 
-| To use | The key needs |
-|---|---|
-| Call | Calls (and Agents, to pick an agent from the list) |
-| Campaign | Campaigns (and Agents, to pick an agent from the list) |
-| Agent | Agents (and Text to speech, to pick a voice from the list) |
-| Speech, Voice | Text to speech |
-| Phone Number | Calls, Agents or Campaigns |
-| Swara Trigger | Webhooks (and Agents, to filter by agent) |
+| To use        | The key needs                                              |
+| ------------- | ---------------------------------------------------------- |
+| Call          | Calls (and Agents, to pick an agent from the list)         |
+| Campaign      | Campaigns (and Agents, to pick an agent from the list)     |
+| Agent         | Agents (and Text to speech, to pick a voice from the list) |
+| Speech, Voice | Text to speech                                             |
+| Phone Number  | Calls, Agents or Campaigns                                 |
+| Swara Trigger | Webhooks (and Agents, to filter by agent)                  |
 
 n8n's connection test lists your phone numbers, so it shows an error for a key that only has Text to speech or Webhooks. Such a key still works for those actions.
 
 ## Operations
 
-| Resource | Operations |
-|---|---|
-| Call | Make, Get, Get Many |
-| Campaign | Create, Update, Delete, Get, Get Many, Add Contacts, Get Contacts, Start, Pause, Cancel |
-| Agent | Create, Update, Delete, Get, Get Many |
-| Phone Number | Get Many |
-| Speech | Create (an audio file) |
-| Voice | Get Many |
+| Resource     | Operations                                                                              |
+| ------------ | --------------------------------------------------------------------------------------- |
+| Call         | Make, Get, Get Many                                                                     |
+| Campaign     | Create, Update, Delete, Get, Get Many, Add Contacts, Get Contacts, Start, Pause, Cancel |
+| Agent        | Create, Update, Delete, Get, Get Many                                                   |
+| Phone Number | Get Many                                                                                |
+| Speech       | Create (an audio file)                                                                  |
+| Voice        | Get Many                                                                                |
 
 - **Variables** fill the placeholders in your agent. A variable named `customer_name` replaces `{{customer_name}}` in its instructions and messages.
 - **Update** changes only the fields you add.
+- **Simplify** (on by default for Get and Get Many) returns up to 10 of the most used fields of a call, campaign or agent. Turn it off for the full record.
 - **Add Contacts** sends all input items together, and returns one item per campaign with how many were added.
 
 ## Trigger

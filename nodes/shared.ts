@@ -92,6 +92,52 @@ export function contactsCsv(contacts: Array<{ phone: string; variables: Record<s
 	].join('\n');
 }
 
+const SIMPLE: { [resource: string]: string[] } = {
+	call: [
+		'id',
+		'from',
+		'to',
+		'status',
+		'started_at',
+		'summary',
+		'details',
+		'success',
+		'turns',
+		'recording_url',
+	],
+	campaign: [
+		'id',
+		'name',
+		'status',
+		'counts',
+		'live',
+		'agent_id',
+		'agent_name',
+		'starts_at',
+		'pause_reason',
+		'created_at',
+	],
+	agent: [
+		'id',
+		'name',
+		'description',
+		'system_prompt',
+		'first_message',
+		'language',
+		'voice_id',
+		'turn_taking',
+		'engine',
+		'version',
+	],
+};
+
+/** The most used fields of a record, at most ten as n8n asks; other resources are short already. */
+export function simplify(resource: string, record: IDataObject): IDataObject {
+	const keys = SIMPLE[resource];
+	if (!keys) return record;
+	return Object.fromEntries(keys.filter((k) => k in record).map((k) => [k, record[k]]));
+}
+
 const search = (path: string, key: string) =>
 	async function (this: ILoadOptionsFunctions, filter = ''): Promise<INodeListSearchResult> {
 		const rows = (await swara.call(this, 'GET', path)) as {

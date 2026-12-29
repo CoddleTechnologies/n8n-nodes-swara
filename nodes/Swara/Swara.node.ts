@@ -17,6 +17,7 @@ import {
 	pages,
 	searchAgents,
 	searchCampaigns,
+	simplify,
 	swara,
 } from '../shared';
 import { properties } from './fields';
@@ -247,8 +248,10 @@ export class Swara implements INodeType {
 					continue;
 				}
 				const result = await run.call(this, resource, operation, i);
+				const simple =
+					['get', 'getAll'].includes(operation) && this.getNodeParameter('simplify', i, false);
 				for (const json of Array.isArray(result) ? result : [result])
-					out.push({ json, pairedItem: { item: i } });
+					out.push({ json: simple ? simplify(resource, json) : json, pairedItem: { item: i } });
 			} catch (error) {
 				if (this.continueOnFail()) {
 					out.push({ json: { error: (error as Error).message }, pairedItem: { item: i } });
